@@ -75,9 +75,9 @@ Fullstack and Distributed Systems Engineer serving as Founder and Systems Archit
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=StrixSid07&theme=tokyonight&bg_color=0d1117&color=00A2FF&line=00A2FF&point=ffffff&hide_border=true">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=StrixSid07&theme=github-light&bg_color=ffffff&color=037FDC&line=037FDC&point=0A192F&hide_border=true">
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=StrixSid07&theme=github-light&bg_color=ffffff&color=037FDC&line=037FDC&point=0A192F&hide_border=true" alt="Contribution Graph" width="98%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-activity-graph.vercel.app/graph?username=StrixSid07&theme=tokyonight&bg_color=0d1117&color=00A2FF&line=00A2FF&point=ffffff&hide_border=true">
+    <source media="(prefers-color-scheme: light)" srcset="https://github-activity-graph.vercel.app/graph?username=StrixSid07&theme=github-light&bg_color=ffffff&color=037FDC&line=037FDC&point=0A192F&hide_border=true">
+    <img src="https://github-activity-graph.vercel.app/graph?username=StrixSid07&theme=github-light&bg_color=ffffff&color=037FDC&line=037FDC&point=0A192F&hide_border=true" alt="Contribution Graph" width="98%">
   </picture>
 </p>
 
