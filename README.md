@@ -65,18 +65,33 @@ Fullstack and Distributed Systems Engineer serving as Founder and Systems Archit
   <img src="https://img.shields.io/badge/Core%20Stack-Go%20%7C%20NestJS%20%7C%20GraphQL%20%7C%20Next.js%2015-037FDC?style=flat-square&labelColor=1A253E" alt="Core Stack" />
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Deep%20Engineering-16h%2B%20Architectural%20Commits-037FDC?style=flat-square&labelColor=1A253E" alt="Deep Engineering" />
-  <img src="https://img.shields.io/badge/Commit%20Velocity-High--Frequency%20Iterative%20Shipping-037FDC?style=flat-square&labelColor=1A253E" alt="Commit Velocity" />
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=StrixSid07&theme=tokyonight&hide_border=true&background=0d1117&ring=00A2FF&fire=00A2FF&currStreakLabel=00A2FF&v=20261201-2">
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=StrixSid07&theme=default&hide_border=true&background=FFFFFF&ring=037FDC&fire=037FDC&currStreakLabel=037FDC&v=20261201-2">
-    <img src="https://streak-stats.demolab.com/?user=StrixSid07&theme=default&hide_border=true&v=20261201-2" alt="GitHub Streak">
-  </picture>
-</p>
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" valign="middle">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/StrixSid07/StrixSid07/main/assets/telemetry-left-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/StrixSid07/StrixSid07/main/assets/telemetry-left-light.svg">
+          <img src="https://raw.githubusercontent.com/StrixSid07/StrixSid07/main/assets/telemetry-left-light.svg" alt="Deep Engineering" width="210">
+        </picture>
+      </td>
+      <td align="center" valign="middle">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=StrixSid07&theme=tokyonight&hide_border=true&background=0d1117&ring=00A2FF&fire=00A2FF&currStreakLabel=00A2FF&v=20261201-2">
+          <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=StrixSid07&theme=default&hide_border=true&background=FFFFFF&ring=037FDC&fire=037FDC&currStreakLabel=037FDC&v=20261201-2">
+          <img src="https://streak-stats.demolab.com/?user=StrixSid07&theme=default&hide_border=true&v=20261201-2" alt="GitHub Streak" width="460">
+        </picture>
+      </td>
+      <td align="center" valign="middle">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/StrixSid07/StrixSid07/main/assets/telemetry-right-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/StrixSid07/StrixSid07/main/assets/telemetry-right-light.svg">
+          <img src="https://raw.githubusercontent.com/StrixSid07/StrixSid07/main/assets/telemetry-right-light.svg" alt="Engineering Hours" width="210">
+        </picture>
+      </td>
+    </tr>
+  </table>
+</div>
 
 <p align="center">
   <picture>
