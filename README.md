@@ -72,9 +72,9 @@ Fullstack and Distributed Systems Engineer serving as Founder and Systems Archit
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=StrixSid07&theme=tokyonight&hide_border=true&background=0d1117&ring=00A2FF&fire=00A2FF&currStreakLabel=00A2FF&v=20261201">
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=StrixSid07&theme=default&hide_border=true&background=FFFFFF&ring=037FDC&fire=037FDC&currStreakLabel=037FDC&v=20261201">
-    <img src="https://streak-stats.demolab.com/?user=StrixSid07&theme=default&hide_border=true&v=20261201" alt="GitHub Streak">
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=StrixSid07&theme=tokyonight&hide_border=true&background=0d1117&ring=00A2FF&fire=00A2FF&currStreakLabel=00A2FF&v=20261201-2">
+    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=StrixSid07&theme=default&hide_border=true&background=FFFFFF&ring=037FDC&fire=037FDC&currStreakLabel=037FDC&v=20261201-2">
+    <img src="https://streak-stats.demolab.com/?user=StrixSid07&theme=default&hide_border=true&v=20261201-2" alt="GitHub Streak">
   </picture>
 </p>
 
