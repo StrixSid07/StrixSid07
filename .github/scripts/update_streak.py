@@ -184,6 +184,86 @@ def render_telemetry_right_svg(est_hours, active_days, is_dark):
 """
 
 
+def render_alltime_graph_svg(days_map, is_dark):
+    bg = "#0d1117" if is_dark else "#FFFFFF"
+    text_main = "#FFFFFF" if is_dark else "#151515"
+    text_sub = "#8B949E" if is_dark else "#464646"
+    accent = "#00A2FF" if is_dark else "#037FDC"
+    grid = "#21262D" if is_dark else "#EAECEF"
+
+    # Aggregate by YYYY-MM
+    monthly = {}
+    for d_str, count in days_map.items():
+        ym = d_str[:7]
+        monthly[ym] = monthly.get(ym, 0) + count
+
+    sorted_months = sorted(monthly.keys())
+    # Trim leading zero months
+    while sorted_months and monthly[sorted_months[0]] == 0:
+        sorted_months.pop(0)
+
+    if not sorted_months:
+        sorted_months = [datetime.now(timezone.utc).strftime("%Y-%m")]
+        monthly[sorted_months[0]] = 0
+
+    values = [monthly[m] for m in sorted_months]
+    max_val = max(values) if max(values) > 0 else 10
+    # Round max_val up nicely
+    step_y = max(50, ((max_val // 4) // 50 + 1) * 50)
+    y_top = step_y * 4
+
+    w, h = 960, 300
+    pad_l, pad_r, pad_t, pad_b = 65, 35, 55, 45
+    plot_w = w - pad_l - pad_r
+    plot_h = h - pad_t - pad_b
+
+    n = len(values)
+    pts = []
+    for i, val in enumerate(values):
+        x = pad_l + (i * plot_w / max(n - 1, 1))
+        y = pad_t + plot_h - (val / y_top) * plot_h
+        pts.append((x, y, val, sorted_months[i]))
+
+    line_d = " ".join(f"{'M' if i == 0 else 'L'} {x:.1f},{y:.1f}" for i, (x, y, _, _) in enumerate(pts))
+    area_d = f"{line_d} L {pts[-1][0]:.1f},{pad_t + plot_h:.1f} L {pts[0][0]:.1f},{pad_t + plot_h:.1f} Z"
+
+    grid_lines = []
+    for k in range(5):
+        val_k = k * step_y
+        yk = pad_t + plot_h - (val_k / y_top) * plot_h
+        grid_lines.append(f'<line x1="{pad_l}" y1="{yk:.1f}" x2="{w - pad_r}" y2="{yk:.1f}" stroke="{grid}" stroke-dasharray="3,3" stroke-width="1"/>')
+        grid_lines.append(f'<text x="{pad_l - 10}" y="{yk + 4:.1f}" text-anchor="end" fill="{text_sub}" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="11">{val_k}</text>')
+
+    x_labels = []
+    label_step = max(1, n // 10)
+    for i, (x, y, val, ym) in enumerate(pts):
+        if i % label_step == 0 or i == n - 1:
+            dt = datetime.strptime(ym, "%Y-%m")
+            lbl = dt.strftime("%b '%y")
+            x_labels.append(f'<text x="{x:.1f}" y="{pad_t + plot_h + 20}" text-anchor="middle" fill="{text_sub}" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="11">{lbl}</text>')
+
+    dots = []
+    for x, y, val, _ in pts:
+        dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="{accent}" stroke="{bg}" stroke-width="1.5"/>')
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+  <defs>
+    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0.01"/>
+    </linearGradient>
+  </defs>
+  <rect width="{w}" height="{h}" fill="{bg}" rx="6"/>
+  <text x="{w / 2}" y="28" text-anchor="middle" fill="{accent}" font-family="'Segoe UI', Ubuntu, sans-serif" font-weight="700" font-size="15">Siddharth Sutariya's All-Time Contribution Velocity (Start - Present)</text>
+  {''.join(grid_lines)}
+  <path d="{area_d}" fill="url(#areaGrad)"/>
+  <path d="{line_d}" fill="none" stroke="{accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  {''.join(dots)}
+  {''.join(x_labels)}
+</svg>
+"""
+
+
 def main():
     token = os.environ.get("GH_TOKEN")
     if not token:
@@ -207,6 +287,10 @@ def main():
         f.write(render_telemetry_right_svg(est_hours, active_days, is_dark=False))
     with open("assets/telemetry-right-dark.svg", "w") as f:
         f.write(render_telemetry_right_svg(est_hours, active_days, is_dark=True))
+    with open("assets/activity-alltime-light.svg", "w") as f:
+        f.write(render_alltime_graph_svg(days_map, is_dark=False))
+    with open("assets/activity-alltime-dark.svg", "w") as f:
+        f.write(render_alltime_graph_svg(days_map, is_dark=True))
 
     print(f"Updated SVGs: total={total_contribs}, current={stats[2]}, longest={stats[4]}, hours={est_hours}+")
 
