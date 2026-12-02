@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/streak-light.svg assets/streak-dark.svg
+          git add assets/streak-light.svg assets/streak-dark.svg assets/telemetry-right-light.svg assets/telemetry-right-dark.svg
           if ! git diff --staged --quiet; then
             git commit -m "chore: update streak stats [skip ci]"
             git push

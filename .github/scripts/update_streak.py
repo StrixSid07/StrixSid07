@@ -169,6 +169,21 @@ def render_svg(total, total_range, current, current_range, longest, longest_rang
 """
 
 
+def render_telemetry_right_svg(est_hours, active_days, is_dark):
+    bg = "#0d1117" if is_dark else "#FFFFFF"
+    text_main = "#FFFFFF" if is_dark else "#151515"
+    text_sub = "#8B949E" if is_dark else "#464646"
+    accent = "#00A2FF" if is_dark else "#037FDC"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 195" width="220" height="195">
+  <rect width="220" height="195" fill="{bg}" rx="6"/>
+  <text x="110" y="42" text-anchor="middle" fill="{accent}" font-family="'Segoe UI', Ubuntu, sans-serif" font-weight="700" font-size="13">ENGINEERING HOURS</text>
+  <text x="110" y="96" text-anchor="middle" fill="{text_main}" font-family="'Segoe UI', Ubuntu, sans-serif" font-weight="700" font-size="26">{est_hours:,}+ hrs</text>
+  <text x="110" y="130" text-anchor="middle" fill="{text_main}" font-family="'Segoe UI', Ubuntu, sans-serif" font-weight="600" font-size="12">{active_days:,} Active Days &amp; R&amp;D</text>
+  <text x="110" y="154" text-anchor="middle" fill="{text_sub}" font-family="'Segoe UI', Ubuntu, sans-serif" font-weight="400" font-size="11">High-Frequency + Deep Work</text>
+</svg>
+"""
+
+
 def main():
     token = os.environ.get("GH_TOKEN")
     if not token:
@@ -177,13 +192,23 @@ def main():
     days_map = fetch_all_contributions(token)
     stats = compute_stats(days_map)
 
+    active_days = sum(1 for v in days_map.values() if v > 0)
+    total_contribs = stats[0]
+    # Estimate engineering + research hours from active days & commit volume
+    raw_hours = active_days * 8 + int(total_contribs * 0.5)
+    est_hours = (raw_hours // 50) * 50
+
     os.makedirs("assets", exist_ok=True)
     with open("assets/streak-light.svg", "w") as f:
         f.write(render_svg(*stats, is_dark=False))
     with open("assets/streak-dark.svg", "w") as f:
         f.write(render_svg(*stats, is_dark=True))
+    with open("assets/telemetry-right-light.svg", "w") as f:
+        f.write(render_telemetry_right_svg(est_hours, active_days, is_dark=False))
+    with open("assets/telemetry-right-dark.svg", "w") as f:
+        f.write(render_telemetry_right_svg(est_hours, active_days, is_dark=True))
 
-    print(f"Updated streak SVGs: total={stats[0]}, current={stats[2]}, longest={stats[4]}")
+    print(f"Updated SVGs: total={total_contribs}, current={stats[2]}, longest={stats[4]}, hours={est_hours}+")
 
 
 if __name__ == "__main__":
