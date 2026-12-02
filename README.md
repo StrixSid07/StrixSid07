@@ -77,9 +77,9 @@ Fullstack and Distributed Systems Engineer serving as Founder and Systems Archit
       </td>
       <td align="center" valign="middle">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=StrixSid07&theme=tokyonight&hide_border=true&background=0d1117&ring=00A2FF&fire=00A2FF&currStreakLabel=00A2FF&v=20261201-2">
-          <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com/?user=StrixSid07&theme=default&hide_border=true&background=FFFFFF&ring=037FDC&fire=037FDC&currStreakLabel=037FDC&v=20261201-2">
-          <img src="https://streak-stats.demolab.com/?user=StrixSid07&theme=default&hide_border=true&v=20261201-2" alt="GitHub Streak" width="460">
+          <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/StrixSid07/StrixSid07/main/assets/streak-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/StrixSid07/StrixSid07/main/assets/streak-light.svg">
+          <img src="https://raw.githubusercontent.com/StrixSid07/StrixSid07/main/assets/streak-light.svg" alt="GitHub Streak" width="460">
         </picture>
       </td>
       <td align="center" valign="middle">
