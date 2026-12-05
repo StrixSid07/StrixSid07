@@ -4,7 +4,7 @@
   <line x1="330" y1="28" x2="330" y2="170" stroke="#30363D" stroke-width="1"/>
 
   <!-- Total Contributions -->
-  <text x="82.5" y="78" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', Ubuntu, sans-serif" font-weight="700" font-size="28">3,112</text>
+  <text x="82.5" y="78" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', Ubuntu, sans-serif" font-weight="700" font-size="28">3,132</text>
   <text x="82.5" y="114" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', Ubuntu, sans-serif" font-weight="400" font-size="14">Total Contributions</text>
   <text x="82.5" y="144" text-anchor="middle" fill="#8B949E" font-family="'Segoe UI', Ubuntu, sans-serif" font-weight="400" font-size="12">Aug 31, 2024 - Present</text>
 
